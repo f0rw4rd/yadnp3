@@ -1,3 +1,7 @@
+### 3.2.1.6 (f0rw4rd fork) ###
+
+* Parse range-qualified g0v255 (list of attribute variations) responses instead of rejecting them (#1)
+
 ### 3.2.1.5 (f0rw4rd fork) ###
 
 * Add Python 3.15 support (wheels, classifier, CI matrix), built with cibuildwheel 4.3
