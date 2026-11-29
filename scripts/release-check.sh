@@ -83,7 +83,7 @@ run_dnp3c() {
     log "conformance: $rev $tag"
     (cd "$ROOT/conformance" && YADNP3_ABSENT=$absent \
         YADNP3_OUTSTATION=$OUT/conformance-build/cpp/tests/conformance/conformance-outstation \
-        "$MVN" -q -B compile scala:run -DlauncherId=conformance -Dconformance.revision="$rev" \
+        "$MVN" -B -ntp compile scala:run -DlauncherId=conformance -Dconformance.revision="$rev" \
         -Dconformance.config="$config" -Dconformance.run=all) > "$OUT/conformance-$rev-$tag.log" 2>&1 \
         || fail "conformance: $rev $tag (see $OUT/conformance-$rev-$tag.log and conformance/results)"
     grep -E 'Passed procedure' -c "$OUT/conformance-$rev-$tag.log" | sed "s/^/    passed: /"
