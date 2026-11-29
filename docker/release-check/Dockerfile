@@ -27,5 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # the container runs as the caller's uid so the build output in the mounted checkout stays theirs; that uid has no
 # home, so Maven and pip get a world-writable one, which the wrapper backs with a volume to keep their downloads
 ENV HOME=/cache
+# Java takes user.home from the passwd entry, not $HOME, and uid 1000 is the image's ubuntu user
+ENV MAVEN_OPTS=-Duser.home=/cache
 RUN mkdir -m 1777 /cache \
     && git config --system --add safe.directory '*'
