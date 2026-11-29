@@ -14,6 +14,7 @@
 #   MVN            the Maven command (default: mvn)
 #
 # Needs: cmake, clang (fuzzers), OpenSSL headers, JDK 17+ and mvn (conformance), python3 (python).
+# scripts/release-check-docker.sh runs it in a container that has all of them.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
