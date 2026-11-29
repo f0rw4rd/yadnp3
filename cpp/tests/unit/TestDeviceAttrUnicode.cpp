@@ -75,3 +75,42 @@ TEST_CASE(SUITE("Parse Group0 device attribute with Unicode type code"))
     auto result = APDUParser::Parse(buffer.ToRSeq(), mock, &log.logger);
     REQUIRE(result == ParseResult::OK);
 }
+
+namespace
+{
+class AttributeRecorder : public MockApduHeaderHandler
+{
+public:
+    void OnDeviceAttribute(uint8_t set, uint8_t variation, const DeviceAttributeValue& value) override
+    {
+        sets.push_back(set);
+        variations.push_back(variation);
+        values.push_back(value);
+    }
+
+    std::vector<uint8_t> sets;
+    std::vector<uint8_t> variations;
+    std::vector<DeviceAttributeValue> values;
+};
+} // namespace
+
+TEST_CASE(SUITE("Parse Group0Var255 list of attribute variations in a range"))
+{
+    // response to a read of g0v255: set 0 lists the attribute variations it supports
+    const std::string hex = "00 FF 00"     // group 0, var 255, qualifier 0x00 (UINT8_START_STOP)
+                            "00 00"        // range: set 0
+                            "FE"           // type_code = 254 (list of UINT8-BSTR8)
+                            "04"           // payload length = 4
+                            "FC 00 FA 00"; // variations 252 and 250, properties 0
+
+    HexSequence buffer(hex);
+    AttributeRecorder handler;
+    MockLogHandler log;
+
+    REQUIRE(APDUParser::Parse(buffer.ToRSeq(), handler, &log.logger) == ParseResult::OK);
+    REQUIRE(handler.values.size() == 1);
+    REQUIRE(handler.sets[0] == 0);
+    REQUIRE(handler.variations[0] == 255);
+    REQUIRE(handler.values[0].type == DeviceAttrType::ATTR_LIST);
+    REQUIRE(handler.values[0].rawValue == std::vector<uint8_t>{0xFC, 0x00, 0xFA, 0x00});
+}
