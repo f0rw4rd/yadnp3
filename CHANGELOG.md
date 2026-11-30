@@ -1,3 +1,7 @@
+### 3.2.1.7 (f0rw4rd fork) ###
+
+* Release 3.2.1.6 again: its tag never published, because the wheel workflow broke on the ubuntu-latest move to 26.04. The workflow is now pinned to ubuntu-24.04
+
 ### 3.2.1.6 (f0rw4rd fork) ###
 
 * Parse range-qualified g0v255 (list of attribute variations) responses instead of rejecting them (#1)
